@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT ME: your name and a short description, for Google and link previews -->
+<title>Retro Desktop OS Portfolio – Free HTML Template</title>
+<meta name="description" content="Free portfolio website template that looks like a retro computer desktop: boot screen, draggable windows, start menu and a working terminal. Plain HTML, CSS and JavaScript.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retro Desktop OS Portfolio – Free HTML Template">
+<meta property="og:description" content="Free portfolio website template that looks like a retro computer desktop: boot screen, draggable windows, start menu and a working terminal. Plain HTML, CSS and JavaScript.">
+<meta property="og:image" content="https://ziadelhabashy.github.io/portfolio-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- END EDIT ME -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot">
+  <div id="boot-lines"></div>
+  <div class="skip">click / tap anywhere to skip</div>
+</div>
+
+<!-- SHUTDOWN SCREEN -->
+<div id="shutdown-screen">
+  <div>
+    <div>Session ended. Thanks for stopping by, come back soon.</div>
+    <button onclick="location.reload()">RESTART</button>
+  </div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  <div class="bg"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="desktop-title" id="desktop-title"></div>
+  <div class="desktop-sub" id="desktop-sub"></div>
+
+  <div class="stage">
+    <div class="icon-grid" id="icon-grid"></div>
+  </div>
+
+  <div class="taskbar">
+    <button id="start-btn">☰ START</button>
+    <div class="task-tabs" id="task-tabs"></div>
+  </div>
+
+  <div id="start-menu">
+    <div class="sm-head" id="sm-head"></div>
+    <div id="sm-items"></div>
+    <div class="sm-div"></div>
+    <button id="sm-shutdown">⏻ Shut down</button>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

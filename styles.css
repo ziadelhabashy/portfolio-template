@@ -1,0 +1,216 @@
+  :root{
+    --void:#030b16;
+    --panel:#0d1b30;
+    --panel-2:#12253f;
+    --accent:#4da3ff;
+    --accent-dim:#2f5c8a;
+    --cyan:#4deeea;
+    --amber:#ffce54;
+    --text:#e8f1ff;
+    --text-dim:#7fa0c4;
+    --black:#04080c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--void);font-family:'JetBrains Mono',monospace;}
+  ::selection{background:var(--accent);color:var(--black);}
+
+  /* ---------- BOOT SCREEN ---------- */
+  #boot{
+    position:fixed;inset:0;background:#000;color:#7CFC9A;z-index:9999;
+    font-family:'VT323',monospace;font-size:20px;line-height:1.5;padding:24px;
+    display:flex;flex-direction:column;cursor:pointer;
+  }
+  #boot .line{opacity:0;animation:fadein .15s forwards;}
+  #boot .cursor{display:inline-block;width:9px;height:16px;background:#7CFC9A;vertical-align:middle;animation:blink 1s steps(1) infinite;margin-left:2px;}
+  #boot .skip{position:absolute;bottom:18px;right:24px;font-size:14px;opacity:.5;}
+  @keyframes fadein{to{opacity:1;}}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- DESKTOP ---------- */
+  #desktop{position:fixed;inset:0;display:none;flex-direction:column;}
+  #desktop.on{display:flex;}
+
+  .scanlines{
+    position:fixed;inset:0;pointer-events:none;z-index:500;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 1px, rgba(0,0,0,.18) 2px, rgba(0,0,0,.18) 3px);
+    mix-blend-mode:multiply;opacity:.5;
+  }
+  .vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:501;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);
+  }
+
+  .bg{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, #0e2038 0%, #081428 55%, #030b16 100%);
+    background-size:100% 100%;
+  }
+
+
+  .desktop-title{
+    text-align:center;font-family:'Press Start 2P',monospace;color:var(--text);
+    font-size:14px;letter-spacing:1px;margin:22px 0 2px;position:relative;z-index:2;
+    text-shadow:0 0 10px var(--accent), 0 0 20px rgba(77,163,255,.5);
+  }
+  .desktop-sub{
+    text-align:center;font-family:'VT323',monospace;color:var(--text-dim);font-size:16px;
+    position:relative;z-index:2;margin-bottom:6px;
+  }
+
+  .stage{position:relative;flex:1;overflow:auto;padding:10px 10px 90px;}
+
+  .icon-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px 10px;max-width:420px;margin:10px auto 0;
+  }
+  .icon{
+    display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;
+    padding:8px 4px;-webkit-tap-highlight-color:transparent;user-select:none;
+    background:none;border:none;
+  }
+  .icon:active .icon-glyph{filter:brightness(1.4);}
+  .icon-glyph{
+    width:56px;height:56px;display:flex;align-items:center;justify-content:center;
+    color:var(--accent);filter:drop-shadow(0 0 8px rgba(77,163,255,.65));
+  }
+  .icon-glyph svg{width:44px;height:44px;image-rendering:pixelated;}
+  .icon-label{
+    font-family:'Press Start 2P',monospace;font-size:11px;color:var(--text);
+    text-align:center;text-shadow:1px 1px 0 #000;line-height:1.4;
+  }
+
+  /* ---------- WINDOWS ---------- */
+  .win{
+    position:absolute;top:60px;left:50%;transform:translateX(-50%);
+    width:min(92vw,440px);max-height:72vh;display:flex;flex-direction:column;
+    background:var(--panel);border:2px solid var(--accent);
+    box-shadow:0 0 0 1px #000, 0 10px 30px rgba(0,0,0,.6), 0 0 24px rgba(77,163,255,.25);
+    z-index:100;
+  }
+  .win.hidden{display:none;}
+  .win-title{
+    display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(90deg, var(--accent-dim), #123152);
+    padding:7px 8px;cursor:grab;touch-action:none;
+    border-bottom:2px solid var(--accent);
+  }
+  .win-title:active{cursor:grabbing;}
+  .win-title .t-left{display:flex;align-items:center;gap:8px;overflow:hidden;}
+  .win-title .t-icon{width:16px;height:16px;color:var(--cyan);flex:none;}
+  .win-title .t-icon svg{width:16px;height:16px;}
+  .win-title .t-text{font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .win-btns{display:flex;gap:6px;flex:none;}
+  .win-btns button{
+    width:20px;height:20px;border:2px solid #000;background:var(--text-dim);color:#000;
+    font-family:'Press Start 2P',monospace;font-size:8px;line-height:1;cursor:pointer;
+    box-shadow:inset -1px -1px 0 rgba(0,0,0,.6), inset 1px 1px 0 rgba(255,255,255,.4);
+    padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .win-btns button:active{box-shadow:inset 1px 1px 0 rgba(0,0,0,.6);}
+  .win-btns .close{background:#ff6b6b;}
+
+  /* bigger tap targets on touch devices — 20px is too small to hit reliably with a finger */
+  @media (pointer:coarse){
+    .win-btns{gap:10px;}
+    .win-btns button{width:34px;height:34px;font-size:11px;}
+  }
+  .win-body{
+    padding:16px 16px 18px;overflow-y:auto;color:var(--text);
+    font-family:'VT323',monospace;font-size:19px;line-height:1.45;
+  }
+  .win-body h3{
+    font-family:'Press Start 2P',monospace;font-size:11px;color:var(--cyan);
+    margin:0 0 12px;letter-spacing:.5px;
+  }
+  .win-body p{margin:0 0 12px;}
+  .win-body ul{margin:0 0 12px;padding-left:22px;}
+  .win-body li{margin-bottom:6px;}
+  .win-body .tag{
+    display:inline-block;border:1px solid var(--accent-dim);color:var(--cyan);
+    padding:2px 8px;margin:0 6px 6px 0;font-size:16px;
+  }
+  .win-body .placeholder{color:var(--amber);}
+  .project{margin:0 0 16px;padding:0 0 16px;border-bottom:1px dashed var(--accent-dim);}
+  .project:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+  .project-title{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--amber);line-height:1.6;margin-bottom:8px;}
+  .project-stack{margin-bottom:8px;}
+  .project-desc{margin:0;color:var(--text-dim);}
+  .job{margin:0 0 18px;padding:0 0 18px;border-bottom:1px dashed var(--accent-dim);}
+  .job:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+  .job-title{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--amber);line-height:1.6;margin-bottom:4px;}
+  .job-meta{color:var(--text-dim);font-size:17px;margin-bottom:8px;}
+  .job ul{margin:0;}
+  .win-body a{color:var(--cyan);}
+  .win-body .divider{border:none;border-top:1px dashed var(--accent-dim);margin:14px 0;}
+
+  /* Terminal window specifics */
+  #win-terminal .win-body{
+    background:#050208;font-size:17px;color:#7CFC9A;
+  }
+  #term-log{white-space:pre-wrap;min-height:120px;}
+  #term-log .prompt-line{color:#7CFC9A;}
+  #term-line{display:flex;align-items:center;gap:6px;}
+  #term-line span.p{color:var(--amber);}
+  #term-input{
+    flex:1;background:transparent;border:none;outline:none;color:#7CFC9A;
+    font-family:'VT323',monospace;font-size:17px;
+  }
+
+  /* ---------- TASKBAR ---------- */
+  .taskbar{
+    position:relative;z-index:600;display:flex;align-items:center;gap:8px;
+    padding:8px 10px;background:#060e18;border-top:2px solid var(--accent-dim);
+  }
+  #start-btn{
+    font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;
+    background:linear-gradient(180deg, var(--accent), var(--accent-dim));
+    border:2px solid #000;padding:9px 12px;cursor:pointer;
+    box-shadow:inset -2px -2px 0 rgba(0,0,0,.4), inset 2px 2px 0 rgba(255,255,255,.25);
+  }
+  #start-btn:active{box-shadow:inset 2px 2px 0 rgba(0,0,0,.4);}
+  .task-tabs{flex:1;display:flex;gap:6px;overflow-x:auto;}
+  .task-tab{
+    font-family:'VT323',monospace;font-size:15px;color:var(--text);
+    background:var(--panel-2);border:1px solid var(--accent-dim);
+    padding:5px 10px;white-space:nowrap;cursor:pointer;flex:none;
+  }
+  .task-tab.active{background:var(--accent-dim);color:#fff;}
+
+  /* ---------- START MENU ---------- */
+  #start-menu{
+    position:fixed;left:10px;bottom:56px;width:220px;background:var(--panel);
+    border:2px solid var(--accent);box-shadow:0 0 0 1px #000, 0 8px 24px rgba(0,0,0,.6);
+    z-index:700;display:none;flex-direction:column;padding:6px;
+  }
+  #start-menu.open{display:flex;}
+  #start-menu .sm-head{
+    font-family:'Press Start 2P',monospace;font-size:10px;color:var(--cyan);
+    padding:8px 6px;border-bottom:1px dashed var(--accent-dim);margin-bottom:4px;
+  }
+  #start-menu button{
+    text-align:left;background:none;border:none;color:var(--text);
+    font-family:'VT323',monospace;font-size:18px;padding:7px 8px;cursor:pointer;
+  }
+  #start-menu button:hover, #start-menu button:active{background:var(--accent-dim);color:#fff;}
+  #start-menu .sm-div{border-top:1px dashed var(--accent-dim);margin:4px 0;}
+
+  #shutdown-screen{
+    position:fixed;inset:0;background:#000;color:#7CFC9A;z-index:9998;display:none;
+    align-items:center;justify-content:center;font-family:'VT323',monospace;font-size:22px;
+    text-align:center;padding:20px;
+  }
+  #shutdown-screen.on{display:flex;}
+  #shutdown-screen button{
+    margin-top:16px;font-family:'Press Start 2P',monospace;font-size:11px;color:#000;
+    background:#7CFC9A;border:2px solid #000;padding:10px 14px;cursor:pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;}
+  }
+
+  @media (min-width:760px){
+    .win{left:50%;}
+  }
